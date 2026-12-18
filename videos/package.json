@@ -1,0 +1,24 @@
+{
+  "name": "portafolio-demos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Videos de demo de los proyectos del portafolio, hechos con Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:lomas": "remotion render Lomas ../Mi-portafolio/public/demos/lomas.mp4 --codec=h264 --crf=26 --muted && remotion still Lomas ../Mi-portafolio/public/demos/lomas.jpg --frame=120 --jpeg-quality=80",
+    "render:argentinos": "remotion render Argentinos ../Mi-portafolio/public/demos/argentinos.mp4 --codec=h264 --crf=26 --muted && remotion still Argentinos ../Mi-portafolio/public/demos/argentinos.jpg --frame=120 --jpeg-quality=80",
+    "render": "npm run render:lomas && npm run render:argentinos"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/transitions": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
