@@ -1,40 +1,21 @@
-import './styles/index.css';
-
-import PortfolioNavbar from './components/Navbar';
+import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
 import Projects from './components/Projects';
+import About from './components/About';
 import Skills from './components/Skills';
 import Footer from './components/Footer';
 
 function App() {
   return (
     <>
-      <PortfolioNavbar />
-
+      <a className="skip-link" href="#proyectos">Saltar a los proyectos</a>
+      <Navbar />
       <main>
-        {/* Hero */}
         <Hero />
-
-        {/* Divider */}
-        <div className="section-divider" />
-
-        {/* About */}
-        <About />
-
-        {/* Divider */}
-        <div className="section-divider" />
-
-        {/* Featured Projects */}
         <Projects />
-
-        {/* Divider */}
-        <div className="section-divider" />
-
-        {/* Skills */}
+        <About />
         <Skills />
       </main>
-
       <Footer />
     </>
   );
