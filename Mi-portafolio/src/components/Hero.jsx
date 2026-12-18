@@ -10,7 +10,7 @@ export default function Hero() {
           Sistemas de gestión para negocios <em>reales</em>.
         </h1>
         <p className="intro-lede">
-          Abrí cada fila del registro: adentro hay una demo para tocar, capturas del sistema real y cómo está construido.
+          Abrí cada fila del registro: adentro hay un video del sistema funcionando, capturas reales y cómo está construido.
         </p>
       </div>
       <aside className="intro-id" aria-label="Datos de contacto">

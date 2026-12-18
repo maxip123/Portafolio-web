@@ -25,15 +25,27 @@ No test runner is configured. Verify changes with `npm run build`, `npm run lint
 ## Architecture
 
 - `src/App.jsx` composes the page: Navbar, then Hero (intro), Projects (the register), About and Skills inside `<main>`, then Footer (the contact close, `#contacto`).
-- **The register.** `Projects.jsx` renders `src/data/projects.js` as rows of a table. Each row is an accordion button, and its panel shows the description, engineering notes, stack, live link, an interactive demo and real screenshots (opened in a native `<dialog>`). To add a project, add an entry there and import its images from `src/assets/projects/<id>/`.
-- **Demos.** `src/components/demos/` holds one lazy-loaded component per project (`ArgentinosDemo`, `TrainerDemo`, `LomasDemo`), selected by the entry's `demo` key. Each one recreates a piece of the real app with sample data and in that product's own visual language. Each demo derives state the way the real system does: the standings come from finished matches, "al día" comes from the due date. `DemoTabs.jsx` is the shared accessible tab list.
+- **The register.** `Projects.jsx` renders `src/data/projects.js` as rows of a table. Each row is an accordion button, and its panel shows the description, engineering notes, stack, live link, a demo video and real screenshots (opened in a native `<dialog>`). To add a project, add an entry there and import its images from `src/assets/projects/<id>/`.
+- **Demo videos.** The entry's `demo` key names `public/demos/<demo>.mp4` and its poster `<demo>.jpg`. `DemoVideo` in `Projects.jsx` plays the video muted and looped only while it is on screen, and shows controls instead under reduced motion. `traineros.mp4` is copied from the TrainerOS landing (its Remotion project lives in that repo). `lomas` and `argentinos` are rendered from the Remotion project in `videos/` at the repo root (see below).
+- **Screenshots must not show real people's data.** The Lomas Fight shots were taken from the current app running against a mock API with invented data; the Argentinos shots come from that project's own demo seed (`docs/screenshots`).
 - `Skills.jsx` matches each technology to the projects whose `stack` uses it, so adding a project updates the "used in" lines.
 - Contact details live in `src/data/contact.js`; the Navbar, Hero and Footer all read them from there.
-- Site title, SEO metadata and the Google Fonts link (portfolio fonts plus each demo's fonts) are in `index.html`.
+- Site title, SEO metadata and the Google Fonts link are in `index.html`.
+
+## Demo videos (`videos/`)
+
+A separate Remotion project, in the same style as the TrainerOS landing demo: each step shows real screenshots in a browser or phone frame, with a pointer or tap, a slow zoom and a line of text, and the video ends on the product's brand. `src/kit.tsx` holds the shared pieces; `src/Lomas.tsx` and `src/Argentinos.tsx` are the compositions, each in its product's colors and fonts. Screenshots live in `videos/public/<project>/`, and pointer and zoom positions are in screenshot pixels.
+
+```bash
+cd videos
+npm install
+npm run studio              # preview and tweak the timing
+npm run render              # writes Mi-portafolio/public/demos/{lomas,argentinos}.{mp4,jpg}
+```
 
 ## Styling
 
-All styles are in `src/styles/index.css`, with no CSS framework. The portfolio tokens in `:root` define a warm charcoal ground, bone ink and a single terracotta `--accent`, set in Bricolage Grotesque, Geist and JetBrains Mono. Demo styles are scoped by prefix (`arg-`, `tos-`, `lf-`) and use their product's own colors on purpose; keep those prefixes unique, because a shared class name between a demo's chrome and its contents has already caused a bug. Responsive rules are at the end of the file (1180px, 860px and 560px breakpoints).
+All styles are in `src/styles/index.css`, with no CSS framework. The portfolio tokens in `:root` define a warm charcoal ground, bone ink and a single terracotta `--accent`, set in Bricolage Grotesque, Geist and JetBrains Mono. Responsive rules are at the end of the file (1180px, 860px and 560px breakpoints).
 
 ## Content rules
 

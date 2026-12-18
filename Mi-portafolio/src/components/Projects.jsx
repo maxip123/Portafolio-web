@@ -1,12 +1,46 @@
-import { lazy, Suspense, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FiChevronDown, FiExternalLink, FiX } from 'react-icons/fi';
 import { projects, statusLabel } from '../data/projects';
 
-const DEMOS = {
-  argentinos: lazy(() => import('./demos/ArgentinosDemo')),
-  traineros: lazy(() => import('./demos/TrainerDemo')),
-  lomas: lazy(() => import('./demos/LomasDemo')),
-};
+const REDUCED = '(prefers-reduced-motion: reduce)';
+
+/* Video de demo (hecho con Remotion, en videos/): sin sonido y en bucle. Se reproduce
+   solo mientras está en pantalla; con movimiento reducido espera a que se toque play. */
+function DemoVideo({ demo, label }) {
+  const video = useRef(null);
+  const [manual, setManual] = useState(() => window.matchMedia(REDUCED).matches || !('IntersectionObserver' in window));
+
+  useEffect(() => {
+    const el = video.current;
+    if (!el || manual) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) el.play().catch(() => setManual(true));
+        else el.pause();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [manual]);
+
+  return (
+    <video
+      ref={video}
+      className="demo-video"
+      src={`/demos/${demo}.mp4`}
+      poster={`/demos/${demo}.jpg`}
+      muted
+      loop
+      playsInline
+      preload={manual ? 'metadata' : 'none'}
+      controls={manual}
+      aria-label={label}
+      width="1920"
+      height="1080"
+    />
+  );
+}
 
 /* Visor de capturas: un <dialog> nativo maneja el foco y la tecla Escape. */
 function Shots({ project }) {
@@ -38,9 +72,8 @@ function Shots({ project }) {
 }
 
 function Detail({ project }) {
-  const Demo = DEMOS[project.demo];
   return (
-    <div className={`detail ${Demo ? '' : 'is-compact'}`}>
+    <div className={`detail ${project.demo ? '' : 'is-compact'}`}>
       <div className="detail-copy">
         <p className="detail-client">{project.clientLong}</p>
         <p className="detail-summary">{project.summary}</p>
@@ -60,16 +93,14 @@ function Detail({ project }) {
           <p className="detail-pending">Todavía sin dominio público.</p>
         )}
       </div>
-      {Demo && (
+      {project.demo && (
         <div className="detail-demo">
           <div className="demo-frame">
             <div className="demo-frame-bar">
-              <span>Demo interactiva</span>
+              <span>Demo del sistema</span>
               <span>Datos de ejemplo</span>
             </div>
-            <Suspense fallback={<div className="demo-loading">Cargando demo…</div>}>
-              <Demo />
-            </Suspense>
+            <DemoVideo demo={project.demo} label={project.demoLabel} />
           </div>
         </div>
       )}

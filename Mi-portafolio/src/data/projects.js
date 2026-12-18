@@ -26,8 +26,8 @@ import gps1 from '../assets/projects/gps/shot-1.jpeg';
 import gps2 from '../assets/projects/gps/shot-2.jpeg';
 import gps3 from '../assets/projects/gps/shot-3.jpeg';
 
-/* Cada proyecto es una fila del registro. `demo` elige el componente
-   interactivo; los que no tienen demo muestran solo capturas. */
+/* Cada proyecto es una fila del registro. `demo` es el nombre del video en
+   public/demos/ (.mp4 y su póster .jpg); los que no tienen demo muestran solo capturas. */
 export const projects = [
   {
     id: 'argentinos',
@@ -39,6 +39,7 @@ export const projects = [
     stackShort: 'React · Express · PostgreSQL',
     status: 'dev',
     demo: 'argentinos',
+    demoLabel: 'Demo de Argentinos del Norte: el fixture, la tabla de posiciones, el sitio en el celular y el historial de torneos.',
     summary:
       'Reemplaza las planillas de Excel del club. La hinchada sigue partidos, tablas y llaves desde el celular; el cuerpo técnico y la tesorería cargan resultados, cuotas y gastos desde un panel con roles.',
     notes: [
@@ -67,6 +68,7 @@ export const projects = [
     stackShort: 'React · TypeScript · Supabase',
     status: 'live',
     demo: 'traineros',
+    demoLabel: 'Demo de TrainerOS: el entrenador arma el plan y pasa su link; el alumno se registra, entrena desde el celular y el entrenador ve su progreso.',
     summary:
       'El entrenador arma rutinas por día desde una biblioteca de más de 1.100 ejercicios y comparte un link. El alumno entra desde el navegador del celular y registra cada serie y cada peso, sin instalar nada.',
     notes: [
@@ -96,6 +98,7 @@ export const projects = [
     stackShort: 'React · Express · Prisma',
     status: 'live',
     demo: 'lomas',
+    demoLabel: 'Demo de Lomas Fight: el panel del mes, los alumnos con la cuota pendiente, el registro de un pago, las clases y la grilla pública de horarios.',
     summary:
       'Sitio público para captar alumnos y panel de gestión para el dueño y los profesores. Reemplaza el control de cuotas en papel y WhatsApp, y mantiene los horarios de la web siempre al día.',
     notes: [
