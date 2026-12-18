@@ -1,70 +1,46 @@
 import { useEffect, useState } from 'react';
-import { Container, Nav, Navbar } from 'react-bootstrap';
-import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiMenu, FiX } from 'react-icons/fi';
+import { contact } from '../data/contact';
 
-export default function PortfolioNavbar() {
+const LINKS = [
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#contacto', label: 'Contacto' },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <Navbar
-      expand="lg"
-      className={`portfolio-navbar ${scrolled ? 'scrolled' : ''}`}
-      sticky="top"
-    >
-      <Container>
-        <Navbar.Brand href="#home" className="navbar-brand-text">
-          Maximiliano Prieto
-        </Navbar.Brand>
-
-        <Navbar.Toggle aria-controls="portfolio-nav" />
-
-        <Navbar.Collapse id="portfolio-nav" className="justify-content-end">
-          <Nav className="align-items-lg-center gap-1 me-3">
-            <Nav.Link href="#about" className="nav-link-custom">Sobre mí</Nav.Link>
-            <Nav.Link href="#projects" className="nav-link-custom">Proyectos</Nav.Link>
-            <Nav.Link href="#skills" className="nav-link-custom">Habilidades</Nav.Link>
-            <Nav.Link href="#contact" className="nav-link-custom">Contacto</Nav.Link>
-          </Nav>
-
-          {/* Íconos sociales */}
-          <div className="navbar-social-icons">
-            <a
-              href="mailto:juanmaximilianoprieto19@gmail.com"
-              className="navbar-social-link"
-              title="Email"
-              aria-label="Email"
-            >
-              <FiMail size={18} />
-            </a>
-            <a
-              href="https://github.com/maxip123"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="navbar-social-link"
-              title="GitHub"
-              aria-label="GitHub"
-            >
-              <FiGithub size={18} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/juan-maximiliano-prieto-212116352"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="navbar-social-link"
-              title="LinkedIn"
-              aria-label="LinkedIn"
-            >
-              <FiLinkedin size={18} />
-            </a>
-          </div>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header className={`topbar ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="wrap topbar-inner">
+        <a href="#inicio" className="topbar-name">Maximiliano Prieto</a>
+        <button type="button" className="topbar-toggle" aria-expanded={open} aria-controls="topbar-nav" onClick={() => setOpen(!open)}>
+          {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          <span className="sr-only">Menú</span>
+        </button>
+        <nav id="topbar-nav" className={`topbar-nav ${open ? 'is-open' : ''}`} aria-label="Principal">
+          <ul>
+            {LINKS.map((l) => (
+              <li key={l.href}><a href={l.href} onClick={() => setOpen(false)}>{l.label}</a></li>
+            ))}
+          </ul>
+          <ul className="topbar-social">
+            <li><a href={`mailto:${contact.email}`} aria-label="Email"><FiMail /></a></li>
+            <li><a href={contact.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FiGithub /></a></li>
+            <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FiLinkedin /></a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }
