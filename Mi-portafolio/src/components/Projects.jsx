@@ -111,10 +111,10 @@ function Detail({ project }) {
   );
 }
 
-function Row({ project, open, onToggle }) {
+function Row({ project, index, open, onToggle }) {
   const panelId = `detail-${project.id}`;
   return (
-    <li className={`entry ${open ? 'is-open' : ''}`}>
+    <li className={`entry ${open ? 'is-open' : ''}`} style={{ '--i': index }}>
       <h3 className="entry-heading">
         <button type="button" className="entry-row" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
           <span className="cell cell-name">
@@ -136,7 +136,7 @@ function Row({ project, open, onToggle }) {
 }
 
 export default function Projects() {
-  const [openIds, setOpenIds] = useState(['argentinos']);
+  const [openIds, setOpenIds] = useState([]);
   const toggle = (id) => setOpenIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
   return (
     <section id="proyectos" className="register" aria-labelledby="register-title">
@@ -145,8 +145,8 @@ export default function Projects() {
         <span>Sistema</span><span>Para</span><span>Qué resuelve</span><span>Stack</span><span>Estado</span>
       </div>
       <ol className="register-list">
-        {projects.map((p) => (
-          <Row key={p.id} project={p} open={openIds.includes(p.id)} onToggle={() => toggle(p.id)} />
+        {projects.map((p, i) => (
+          <Row key={p.id} project={p} index={i} open={openIds.includes(p.id)} onToggle={() => toggle(p.id)} />
         ))}
       </ol>
     </section>

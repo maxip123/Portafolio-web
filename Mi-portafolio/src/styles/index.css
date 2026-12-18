@@ -128,12 +128,24 @@ html { scrollbar-color: var(--rule-strong) var(--ground); }
 }
 .intro h1 em { font-style: normal; color: var(--accent); }
 .intro-lede { margin-top: 24px; font-size: clamp(17px, 1.4vw, 19px); color: var(--ink-2); max-width: 52ch; }
-.intro-id { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: 15px; color: var(--ink-2); padding-bottom: 6px; }
-.intro-portrait { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; grid-row: span 1; }
-.intro-name { color: var(--ink); font-weight: 600; font-size: 17px; }
-.intro-available { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--live); }
-.intro-available span { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px rgba(159, 216, 168, 0.15); }
-.intro-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.intro h1 .intro-line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.intro h1 .intro-line > span { display: inline-block; }
+
+/* La ficha: quién es, en un recuadro alineado con el último renglón de la intro */
+.intro-card {
+  display: grid; gap: 18px;
+  padding: 20px; border: 1px solid var(--rule-strong); border-radius: 12px;
+  background: var(--ground-raised);
+  font-size: 15px; color: var(--ink-2);
+}
+.intro-card-who { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; }
+.intro-card-who p { line-height: 1.45; }
+.intro-portrait { width: 96px; height: 120px; border-radius: 8px; object-fit: cover; object-position: 50% 25%; }
+.intro-name { color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1 !important; margin-bottom: 6px; }
+.intro-available { display: flex; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--live); }
+.intro-available span { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px rgba(159, 216, 168, 0.15); flex: none; }
+.intro-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.intro-actions .btn { justify-content: center; }
 
 /* ─── Registro ─── */
 .register { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter) clamp(64px, 8vw, 112px); }
@@ -230,6 +242,26 @@ html { scrollbar-color: var(--rule-strong) var(--ground); }
 .shot-viewer figcaption { text-align: center; color: var(--ink-2); font-size: 14px; }
 .shot-close { position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--ground-raised); display: grid; place-items: center; font-size: 20px; cursor: pointer; }
 
+/* ─── Entrada: el registro se escribe ───
+   Una sola secuencia al cargar: el título sube renglón por renglón, aparece la ficha,
+   las filas se escriben de izquierda a derecha y cada estado cae como un sello.
+   'backwards' aplica el estado inicial solo durante la espera y no deja recortes al terminar. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1 .intro-line > span { animation: line-rise 900ms var(--ease-out) backwards; }
+  .intro h1 .intro-line:nth-child(1) > span { animation-delay: 80ms; }
+  .intro h1 .intro-line:nth-child(2) > span { animation-delay: 200ms; }
+  .intro-lede { animation: soft-in 800ms var(--ease-out) 420ms backwards; }
+  .intro-card { animation: card-in 900ms var(--ease-out) 480ms backwards; }
+  .register-head { animation: soft-in 600ms var(--ease-out) 780ms backwards; }
+  .entry { animation: entry-write 760ms var(--ease-out) backwards; animation-delay: calc(880ms + var(--i) * 120ms); }
+  .entry .status { display: inline-block; animation: stamp 520ms cubic-bezier(0.2, 1.6, 0.4, 1) backwards; animation-delay: calc(1380ms + var(--i) * 120ms); }
+}
+@keyframes line-rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes soft-in { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes card-in { from { opacity: 0; clip-path: inset(0 0 100% 0 round 12px); transform: translateY(-10px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 12px); transform: none; } }
+@keyframes entry-write { from { clip-path: inset(0 100% 0 0); opacity: 0.4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes stamp { from { opacity: 0; transform: scale(1.7) rotate(-8deg); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+
 /* ─── Sobre mí ─── */
 .section-title {
   font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em;
@@ -291,6 +323,7 @@ html { scrollbar-color: var(--rule-strong) var(--ground); }
   .topbar-social { flex-direction: row !important; border-left: 0; padding: 12px 0 0; }
   .topbar-social a { border-bottom: 0 !important; padding: 0 !important; width: 44px !important; height: 44px; }
   .intro { grid-template-columns: 1fr; align-items: start; }
+  .intro-card { max-width: 520px; }
   .register-head { display: none; }
   .entry-row { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 18px 4px; }
   .cell-name { grid-column: 1; }
