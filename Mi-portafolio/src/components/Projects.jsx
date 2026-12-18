@@ -87,7 +87,7 @@ function Detail({ project }) {
         </ul>
         {project.liveUrl ? (
           <a className="btn btn-ghost" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-            Ver el sitio en vivo <FiExternalLink aria-hidden="true" />
+            Ver el sitio en vivo <FiExternalLink className="icon-arrow" aria-hidden="true" />
           </a>
         ) : (
           <p className="detail-pending">Todavía sin dominio público.</p>

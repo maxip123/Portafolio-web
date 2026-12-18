@@ -28,7 +28,7 @@ export default function Hero() {
         <p className="intro-available"><span aria-hidden="true" />Disponible para empleo y proyectos freelance</p>
         <div className="intro-actions">
           <a className="btn btn-primary" href={`mailto:${contact.email}`}><FiMail aria-hidden="true" /> Escribime</a>
-          <a className="btn btn-ghost" href={contact.linkedin} target="_blank" rel="noopener noreferrer"><FiLinkedin aria-hidden="true" /> LinkedIn <FiArrowUpRight aria-hidden="true" /></a>
+          <a className="btn btn-ghost" href={contact.linkedin} target="_blank" rel="noopener noreferrer"><FiLinkedin aria-hidden="true" /> LinkedIn <FiArrowUpRight className="icon-arrow" aria-hidden="true" /></a>
         </div>
       </aside>
     </section>

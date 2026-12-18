@@ -35,7 +35,7 @@ He builds complete management systems for real, small, local businesses, end to 
 ## Evidence on Hand
 - Real projects and their code under `C:\Users\juanm\Desktop\Code\` (TrainerOS, Argentinos, LomasFight) and screenshots in `Mi-portafolio/src/assets/`.
 - Lomas Fight is live at lomasfight.com; GPS Distribuciones at catalogo-gpsdistribuciones.com.
-- Education: Técnico Universitario en Programación, UTN Facultad Regional Tucumán.
+- Education: Técnico Universitario en Programación, UTN Facultad Regional Tucumán. Currently studying Ingeniería en Sistemas (institution not stated).
 - No testimonials, client quotes, usage metrics or employer history are on hand: do not invent them.
 
 ## Product Principles

@@ -32,17 +32,17 @@ function usedIn(tech) {
 export default function Skills() {
   return (
     <section id="stack" className="skills wrap" aria-labelledby="stack-title">
-      <h2 id="stack-title" className="section-title">Stack</h2>
-      <p className="section-lede">Las tecnologías con las que trabajo y en qué proyectos de arriba las usé.</p>
+      <h2 id="stack-title" className="section-title" data-reveal="title"><span>Stack</span></h2>
+      <p className="section-lede" data-reveal="fade">Las tecnologías con las que trabajo y en qué proyectos de arriba las usé.</p>
       <div className="skills-grid">
-        {GROUPS.map((g) => (
-          <div key={g.name} className="skills-group">
+        {GROUPS.map((g, i) => (
+          <div key={g.name} className="skills-group" data-reveal="list" style={{ '--i': i }}>
             <h3>{g.name}</h3>
             <ul>
-              {g.items.map((t) => {
+              {g.items.map((t, j) => {
                 const used = usedIn(t);
                 return (
-                  <li key={t}>
+                  <li key={t} style={{ '--j': j }}>
                     <span className="skill-name">{t}</span>
                     {used.length > 0 && <span className="skill-used">{used.join(' · ')}</span>}
                   </li>
