@@ -1,15 +1,17 @@
 import { FiArrowUpRight, FiGithub, FiLinkedin } from 'react-icons/fi';
 import { contact } from '../data/contact';
+import useT from '../i18n/useT';
 
 export default function Footer() {
+  const { t } = useT();
   return (
     <footer id="contacto" className="closing" aria-labelledby="closing-title">
       <div className="wrap">
         <div className="closing-grid">
           <div>
-            <h2 id="closing-title" className="closing-title" data-reveal="title"><span>¿Tenés un sistema en mente?</span></h2>
+            <h2 id="closing-title" className="closing-title" data-reveal="title"><span>{t.closing.title}</span></h2>
             <p className="closing-lede">
-              Busco sumarme a un equipo de desarrollo y también tomo proyectos freelance. Contame qué necesitás.
+              {t.closing.lede}
             </p>
           </div>
           <div className="closing-contact">

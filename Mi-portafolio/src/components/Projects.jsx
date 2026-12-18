@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FiChevronDown, FiExternalLink, FiX } from 'react-icons/fi';
-import { projects, statusLabel } from '../data/projects';
+import { projects } from '../data/projects';
+import useT from '../i18n/useT';
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
@@ -44,15 +45,16 @@ function DemoVideo({ demo, label }) {
 
 /* Visor de capturas: un <dialog> nativo maneja el foco y la tecla Escape. */
 function Shots({ project }) {
+  const { t, tr } = useT();
   const dialog = useRef(null);
   const [active, setActive] = useState(null);
   const open = (shot) => { setActive(shot); dialog.current?.showModal(); };
   return (
     <>
-      <ul className="shots" aria-label={`Capturas reales de ${project.name}`}>
+      <ul className="shots" aria-label={t.projects.shots(project.name)}>
         {project.shots.map((s) => (
-          <li key={s.alt} className={s.mobile ? 'is-mobile' : ''}>
-            <button type="button" onClick={() => open(s)} aria-label={`Ampliar: ${s.alt}`}>
+          <li key={s.src} className={s.mobile ? 'is-mobile' : ''}>
+            <button type="button" onClick={() => open(s)} aria-label={t.projects.enlarge(tr(s.alt))}>
               <img src={s.src} alt="" loading="lazy" decoding="async" />
             </button>
           </li>
@@ -61,46 +63,47 @@ function Shots({ project }) {
       <dialog ref={dialog} className="shot-viewer" onClose={() => setActive(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         {active && (
           <figure>
-            <img src={active.src} alt={active.alt} />
-            <figcaption>{active.alt}</figcaption>
+            <img src={active.src} alt={tr(active.alt)} />
+            <figcaption>{tr(active.alt)}</figcaption>
           </figure>
         )}
-        <button type="button" className="shot-close" onClick={() => dialog.current.close()} aria-label="Cerrar captura"><FiX /></button>
+        <button type="button" className="shot-close" onClick={() => dialog.current.close()} aria-label={t.projects.close}><FiX /></button>
       </dialog>
     </>
   );
 }
 
 function Detail({ project }) {
+  const { t, tr } = useT();
   return (
     <div className={`detail ${project.demo ? '' : 'is-compact'}`}>
       <div className="detail-copy">
-        <p className="detail-client">{project.clientLong}</p>
-        <p className="detail-summary">{project.summary}</p>
+        <p className="detail-client">{tr(project.clientLong)}</p>
+        <p className="detail-summary">{tr(project.summary)}</p>
         {project.notes.length > 0 && (
           <ul className="detail-notes">
-            {project.notes.map((n) => <li key={n}>{n}</li>)}
+            {project.notes.map((n) => <li key={n.es}>{tr(n)}</li>)}
           </ul>
         )}
-        <ul className="detail-stack" aria-label="Tecnologías">
+        <ul className="detail-stack" aria-label={t.projects.stack}>
           {project.stack.map((t) => <li key={t}>{t}</li>)}
         </ul>
         {project.liveUrl ? (
           <a className="btn btn-ghost" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-            Ver el sitio en vivo <FiExternalLink className="icon-arrow" aria-hidden="true" />
+            {t.projects.live} <FiExternalLink className="icon-arrow" aria-hidden="true" />
           </a>
         ) : (
-          <p className="detail-pending">Todavía sin dominio público.</p>
+          <p className="detail-pending">{t.projects.pending}</p>
         )}
       </div>
       {project.demo && (
         <div className="detail-demo">
           <div className="demo-frame">
             <div className="demo-frame-bar">
-              <span>Demo del sistema</span>
-              <span>Datos de ejemplo</span>
+              <span>{t.projects.demo}</span>
+              <span>{t.projects.sample}</span>
             </div>
-            <DemoVideo demo={project.demo} label={project.demoLabel} />
+            <DemoVideo demo={project.demo} label={tr(project.demoLabel)} />
           </div>
         </div>
       )}
@@ -112,6 +115,7 @@ function Detail({ project }) {
 }
 
 function Row({ project, index, open, onToggle }) {
+  const { t, tr } = useT();
   const panelId = `detail-${project.id}`;
   return (
     <li className={`entry ${open ? 'is-open' : ''}`} style={{ '--i': index }}>
@@ -121,10 +125,10 @@ function Row({ project, index, open, onToggle }) {
             {project.logo ? <img src={project.logo} alt="" className="entry-logo" /> : <span className="entry-logo is-blank" aria-hidden="true">{project.name.slice(0, 3).toUpperCase()}</span>}
             {project.name}
           </span>
-          <span className="cell cell-client">{project.client}</span>
-          <span className="cell cell-solves">{project.solves}</span>
+          <span className="cell cell-client">{tr(project.client)}</span>
+          <span className="cell cell-solves">{tr(project.solves)}</span>
           <span className="cell cell-stack">{project.stackShort}</span>
-          <span className="cell cell-status"><span className={`status status-${project.status}`}>{statusLabel[project.status]}</span></span>
+          <span className="cell cell-status"><span className={`status status-${project.status}`}>{t.projects.status[project.status]}</span></span>
           <FiChevronDown className="entry-chevron" aria-hidden="true" />
         </button>
       </h3>
@@ -136,13 +140,14 @@ function Row({ project, index, open, onToggle }) {
 }
 
 export default function Projects() {
+  const { t } = useT();
   const [openIds, setOpenIds] = useState([]);
   const toggle = (id) => setOpenIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
   return (
     <section id="proyectos" className="register" aria-labelledby="register-title">
-      <h2 id="register-title" className="sr-only">Proyectos</h2>
+      <h2 id="register-title" className="sr-only">{t.projects.title}</h2>
       <div className="register-head" aria-hidden="true">
-        <span>Sistema</span><span>Para</span><span>Qué resuelve</span><span>Stack</span><span>Estado</span>
+        {t.projects.head.map((h) => <span key={h}>{h}</span>)}
       </div>
       <ol className="register-list">
         {projects.map((p, i) => (

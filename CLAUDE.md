@@ -30,6 +30,8 @@ No test runner is configured. Verify changes with `npm run build`, `npm run lint
 - **Screenshots must not show real people's data.** The Lomas Fight shots were taken from the current app running against a mock API with invented data; the Argentinos shots come from that project's own demo seed (`docs/screenshots`).
 - `Skills.jsx` matches each technology to the projects whose `stack` uses it, so adding a project updates the "used in" lines.
 - Contact details live in `src/data/contact.js`; the Navbar, Hero and Footer all read them from there.
+- **Spanish and English.** The language lives in a Zustand store (`src/store/useLanguage.js`, persisted to `localStorage` as `portafolio-idioma`, Spanish by default) and the switch is in the Navbar. Interface copy is in `src/i18n/ui.js` (`es` and `en` with the same shape). Project texts in `data/projects.js` are written as `{ es, en }`. Components read both through `useT()`, which returns `t` (the interface strings) and `tr` (which picks the right half of a `{ es, en }` value). Any new copy needs both languages. `App.jsx` keeps `<html lang>` and the document title in sync.
+- **Scroll reveals.** `src/hooks/useReveal.js` marks `[data-reveal]` elements with `data-in` once they are on screen. The CSS hides the initial state only under `html.has-reveal`, which is never added with reduced motion.
 - Site title, SEO metadata and the Google Fonts link are in `index.html`.
 
 ## Demo videos (`videos/`)
