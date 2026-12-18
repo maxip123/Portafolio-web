@@ -2,22 +2,23 @@ import { useMemo, useState } from 'react';
 import { FiAlertCircle, FiDollarSign, FiSearch, FiTrendingDown, FiUsers, FiActivity } from 'react-icons/fi';
 import DemoTabs from './DemoTabs';
 
-const DISCIPLINES = { Kickboxing: 25000, BJJ: 28000, Boxeo: 22000, MMA: 30000 };
+const DISCIPLINES = { 'Kick Boxing': 25000, 'Jiu-Jitsu': 28000, Boxeo: 22000, MMA: 30000 };
 
 const day = 86400000;
 const now = Date.now();
+/* Personas inventadas: las mismas de las capturas, ninguna es alumno real del gimnasio. */
 const STUDENTS = [
-  { id: 1, name: 'Juan Pérez', prof: 'Marcos García', disc: 'Kickboxing', blood: 'A+', due: now + 12 * day, active: true },
-  { id: 2, name: 'Ana Martínez', prof: 'Lucas Martínez', disc: 'BJJ', blood: 'O+', due: now + 20 * day, active: true },
-  { id: 3, name: 'Diego Romero', prof: 'Marcos García', disc: 'Kickboxing', blood: 'AB+', due: now - 4 * day, active: true },
-  { id: 4, name: 'María González', prof: 'Lucas Martínez', disc: 'Boxeo', blood: 'O-', due: now - 9 * day, active: true },
-  { id: 5, name: 'Nicolás Ibarra', prof: 'Marcos García', disc: 'MMA', blood: 'B+', due: now + 3 * day, active: true },
-  { id: 6, name: 'Lucía Sosa', prof: 'Lucas Martínez', disc: 'BJJ', blood: 'A-', due: now - 1 * day, active: true },
-  { id: 7, name: 'Carlos López', prof: 'Marcos García', disc: 'Boxeo', blood: 'O+', due: now - 60 * day, active: false },
+  { id: 1, name: 'Tomás Herrera', prof: 'Martín Ferreyra', disc: 'Kick Boxing', blood: 'A+', due: now + 12 * day, active: true },
+  { id: 2, name: 'Facundo Molina', prof: 'Martín Ferreyra', disc: 'Kick Boxing', blood: 'AB+', due: now - 4 * day, active: true },
+  { id: 3, name: 'Valentina Ruiz', prof: 'Lucas Ibáñez', disc: 'Jiu-Jitsu', blood: 'O+', due: now + 20 * day, active: true },
+  { id: 4, name: 'Camila Navarro', prof: 'Germán Toledo', disc: 'Boxeo', blood: 'O-', due: now - 9 * day, active: true },
+  { id: 5, name: 'Joaquín Acosta', prof: 'Rocío Paz', disc: 'MMA', blood: 'B+', due: now + 3 * day, active: true },
+  { id: 6, name: 'Sofía Quiroga', prof: 'Lucas Ibáñez', disc: 'Jiu-Jitsu', blood: 'A-', due: now - 1 * day, active: true },
+  { id: 7, name: 'Esteban Luna', prof: 'Martín Ferreyra', disc: 'Kick Boxing', blood: 'O+', due: now - 60 * day, active: false },
 ];
 
 const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-const BASE_INCOME = [65200, 67400, 63100, 102300, 88700, 91500, 84900, 97600, 99800, 104200, 110500, 96400];
+const BASE_INCOME = [78000, 105000, 102000, 128000, 100000, 157000, 130000, 153000, 183000, 157000, 157000, 164000];
 
 const money = (n) => `$ ${Math.round(n).toLocaleString('es-AR')}`;
 const date = (t) => new Date(t).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric', year: 'numeric' });
@@ -31,7 +32,7 @@ function Kpis({ students, income }) {
   const cards = [
     { label: 'Alumnos activos', value: students.filter((s) => s.active).length, icon: <FiUsers />, tone: 'red' },
     { label: 'Ingresos (mes)', value: money(income), icon: <FiDollarSign />, tone: 'green' },
-    { label: 'Gastos (mes)', value: money(20000), icon: <FiTrendingDown />, tone: 'orange' },
+    { label: 'Gastos (mes)', value: money(58000), icon: <FiTrendingDown />, tone: 'orange' },
     { label: 'Pagos pendientes', value: pending, icon: <FiAlertCircle />, tone: 'alert' },
     { label: 'Clases hoy', value: 3, icon: <FiActivity />, tone: 'blue' },
   ];
@@ -131,17 +132,17 @@ function Students({ students, onPay }) {
   );
 }
 
-const SLOTS = ['17:00 a 18:00', '19:00 a 20:00', '21:00 a 22:00'];
+const SLOTS = ['18:00 a 19:00', '19:00 a 20:00', '20:00 a 21:00'];
 const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 const GRID = {
-  Lunes: ['Kickboxing', 'BJJ', 'Boxeo'],
-  Martes: ['MMA', 'Kickboxing', null],
-  Miércoles: ['Kickboxing', 'BJJ', 'Boxeo'],
-  Jueves: ['MMA', 'Kickboxing', null],
-  Viernes: ['Kickboxing', 'BJJ', 'Boxeo'],
-  Sábado: [null, 'Kickboxing', null],
+  Lunes: ['Kick Boxing', 'Jiu-Jitsu', 'Boxeo'],
+  Martes: ['MMA', 'Kick Boxing', null],
+  Miércoles: ['Kick Boxing', 'Jiu-Jitsu', 'Boxeo'],
+  Jueves: ['MMA', 'Kick Boxing', null],
+  Viernes: ['Kick Boxing', 'Jiu-Jitsu', 'Boxeo'],
+  Sábado: [null, 'Kick Boxing', null],
 };
-const PROF = { Kickboxing: 'Prof. Marcos García', BJJ: 'Prof. Lucas Martínez', Boxeo: 'Prof. Marcos García', MMA: 'Prof. Lucas Martínez' };
+const PROF = { 'Kick Boxing': 'Sensei: Martín Ferreyra', 'Jiu-Jitsu': 'Profe: Lucas Ibáñez', Boxeo: 'Profe: Germán Toledo', MMA: 'Coach: Rocío Paz' };
 
 function Schedule() {
   return (
@@ -168,7 +169,7 @@ export default function LomasDemo() {
   const [tab, setTab] = useState('alumnos');
   const [students, setStudents] = useState(STUDENTS);
   const [paid, setPaid] = useState(0);
-  const income = 121912 + paid;
+  const income = 164000 + paid;
 
   const onPay = (id) => {
     const s = students.find((x) => x.id === id);

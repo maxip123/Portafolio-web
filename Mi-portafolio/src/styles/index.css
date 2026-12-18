@@ -384,9 +384,10 @@ html { scrollbar-color: var(--rule-strong) var(--ground); }
 .tos-empty { font-size: 13px; color: #4A5F76; }
 
 /* ─── Demo: Lomas Fight (panel admin) ─── */
-.lf-app { background: #f3f4f6; color: #111827; }
+/* Lomas Fight declara Teko e Inter pero no las carga: en producción se ve con la sans del sistema, y la demo la imita. */
+.lf-app { background: #f3f4f6; color: #111827; font-family: Arial, 'Helvetica Neue', sans-serif; }
 .lf-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #050505; padding: 8px 12px 8px 16px; border-bottom: 1px solid #27272a; }
-.lf-brand { font-family: 'Teko', var(--font-display); font-weight: 600; text-transform: uppercase; font-size: 22px; line-height: 1; color: #fff; letter-spacing: 0.02em; padding-top: 3px; }
+.lf-brand { font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 17px; line-height: 1; color: #fff; letter-spacing: -0.01em; }
 .lf-app .demo-tabs button { color: #9CA3AF; }
 .lf-app .demo-tabs button:hover { color: #fff; }
 .lf-app .demo-tabs button[aria-selected='true'] { background: #D62828; color: #fff; }
@@ -435,11 +436,11 @@ html { scrollbar-color: var(--rule-strong) var(--ground); }
 .lf-pay:hover { background: #b91c1c; }
 .lf-empty { text-align: center; color: #6b7280; padding: 24px !important; white-space: normal !important; }
 .lf-schedule { width: 100%; border-collapse: collapse; font-size: 13px; }
-.lf-schedule caption { text-align: left; font-family: 'Teko', var(--font-display); font-weight: 600; text-transform: uppercase; font-size: 24px; line-height: 1; padding: 12px 12px 8px; }
+.lf-schedule caption { text-align: left; font-weight: 800; text-transform: uppercase; font-size: 20px; line-height: 1; padding: 14px 12px 10px; }
 .lf-schedule thead th { background: #050505; color: #fff; padding: 9px; font-weight: 600; font-size: 12.5px; }
 .lf-schedule tbody th { text-align: left; padding: 9px 12px; font-weight: 700; background: #f9fafb; border-bottom: 1px solid #e5e7eb; }
 .lf-schedule td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; border-left: 1px solid #e5e7eb; text-align: center; color: #6b7280; }
-.lf-schedule td b { display: block; color: #D62828; font-family: 'Teko', var(--font-display); font-weight: 600; font-size: 18px; line-height: 1; text-transform: uppercase; }
+.lf-schedule td b { display: block; color: #111827; font-weight: 700; font-size: 12.5px; text-transform: uppercase; margin-bottom: 2px; }
 .lf-schedule td small { font-size: 11.5px; color: #4b5563; }
 .lf-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 14px; background: #fff; border-top: 1px solid #e5e7eb; font-size: 13px; }
 .lf-foot .demo-link { color: #D62828; }

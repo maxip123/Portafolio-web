@@ -13,12 +13,13 @@ import argInicioMobile from '../assets/projects/argentinos/inicio-mobile.png';
 import argTorneoMobile from '../assets/projects/argentinos/torneo-mobile.png';
 import argLogo from '../assets/projects/argentinos/logo.png';
 
-import lomasProfesores from '../assets/projects/lomas/shot-1.jpeg';
-import lomasHorarios from '../assets/projects/lomas/shot-2.jpeg';
-import lomasPanel from '../assets/projects/lomas/shot-3.jpeg';
-import lomasHero from '../assets/projects/lomas/shot-4.jpeg';
-import lomasDisciplinas from '../assets/projects/lomas/shot-5.jpeg';
-import lomasAlumnos from '../assets/projects/lomas/shot-6.jpeg';
+/* Capturas de la versión actual de Lomas Fight con datos de ejemplo (no hay datos reales de alumnos). */
+import lomasPanel from '../assets/projects/lomas/panel.webp';
+import lomasAlumnos from '../assets/projects/lomas/alumnos.webp';
+import lomasCaja from '../assets/projects/lomas/caja.webp';
+import lomasClases from '../assets/projects/lomas/clases.webp';
+import lomasProfesores from '../assets/projects/lomas/profesores.webp';
+import lomasHorarios from '../assets/projects/lomas/horarios.webp';
 import lomasLogo from '../assets/projects/lomas/logo.webp';
 
 import gps1 from '../assets/projects/gps/shot-1.jpeg';
@@ -106,12 +107,12 @@ export const projects = [
     stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'React Router 7', 'Express 5', 'Prisma', 'PostgreSQL', 'Supabase', 'JWT · bcrypt', 'Vercel'],
     liveUrl: 'https://www.lomasfight.com/',
     shots: [
-      { src: lomasPanel, alt: 'Panel con indicadores del mes y gráfico de ingresos' },
-      { src: lomasAlumnos, alt: 'Gestión de alumnos con estados al día, pendiente e inactivo' },
-      { src: lomasHero, alt: 'Inicio del sitio público' },
-      { src: lomasHorarios, alt: 'Grilla pública de horarios de clases' },
-      { src: lomasDisciplinas, alt: 'Administración de disciplinas' },
-      { src: lomasProfesores, alt: 'Gestión de profesores' },
+      { src: lomasPanel, alt: 'Panel con indicadores del mes y gráfico de ingresos mensuales' },
+      { src: lomasAlumnos, alt: 'Gestión de alumnos con filtros, estado y vencimiento' },
+      { src: lomasCaja, alt: 'Gestión de caja con cuotas, entradas y gastos del mes' },
+      { src: lomasClases, alt: 'Cronograma semanal de clases' },
+      { src: lomasHorarios, alt: 'Grilla pública de horarios en el sitio' },
+      { src: lomasProfesores, alt: 'Gestión de profesores y sus disciplinas' },
     ],
   },
   {
