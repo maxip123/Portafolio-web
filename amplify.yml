@@ -1,0 +1,22 @@
+version: 1
+applications:
+  # La app vive en Mi-portafolio/ (en la consola de Amplify, "Root directory" = Mi-portafolio).
+  - appRoot: Mi-portafolio
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            # Vite 8 necesita Node 20.19 o más nuevo; la imagen de build puede traer uno viejo.
+            - nvm install 22
+            - nvm use 22
+            - npm ci
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
