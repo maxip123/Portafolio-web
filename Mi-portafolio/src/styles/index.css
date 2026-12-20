@@ -143,15 +143,15 @@ html { scrollbar-color: var(--rule-strong) var(--ground); }
 .intro h1 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.6rem, 5.4vw, 4.9rem);
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
   line-height: 0.94;
   letter-spacing: -0.035em;
   text-wrap: balance;
-  max-width: 20ch;
+  max-width: 22ch;
 }
 .intro-lede { margin-top: 24px; font-size: clamp(17px, 1.4vw, 19px); color: var(--ink-2); max-width: 52ch; }
 .intro h1 .intro-line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
-.intro h1 .intro-line > span { display: inline-block; }
+.intro h1 .intro-line > span { display: inline-block; text-wrap: balance; }
 
 /* La ficha: quién es, en un recuadro alineado con el último renglón de la intro */
 .intro-card {
