@@ -6,7 +6,7 @@ export const ui = {
     language: { label: 'Idioma', es: 'Español', en: 'Inglés' },
     hero: {
       line1: 'Maximiliano Prieto,',
-      line2: 'desarrollador full\u00a0stack en Tucumán.',
+      line2: 'desarrollador full\u00a0stack.',
       study: 'Estudiante de Ingeniería en Sistemas',
       lede: 'Abrí cada fila del registro: adentro hay un video del sistema funcionando, capturas reales y cómo está construido.',
       card: 'Datos de contacto',
@@ -56,7 +56,7 @@ export const ui = {
     language: { label: 'Language', es: 'Spanish', en: 'English' },
     hero: {
       line1: 'Maximiliano Prieto,',
-      line2: 'full\u00a0stack developer in Tucumán.',
+      line2: 'full\u00a0stack developer.',
       study: 'Systems Engineering student',
       lede: 'Open any row in the register to see a video of the system at work, real screenshots and how it is built.',
       card: 'Contact details',
