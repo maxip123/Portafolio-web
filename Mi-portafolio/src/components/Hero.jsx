@@ -5,13 +5,12 @@ import portrait from '../assets/c998cb71-0393-4104-87c4-b1377df5fcc2.jpg';
 
 export default function Hero() {
   const { t } = useT();
-  const [before, accent, after] = t.hero.line2;
   return (
     <section id="inicio" className="intro wrap" aria-labelledby="intro-title">
       <div className="intro-main">
         <h1 id="intro-title">
           <span className="intro-line"><span>{t.hero.line1}</span></span>{' '}
-          <span className="intro-line"><span>{before}<em>{accent}</em>{after}</span></span>
+          <span className="intro-line"><span>{t.hero.line2}</span></span>
         </h1>
         <p className="intro-lede">{t.hero.lede}</p>
       </div>

@@ -6,7 +6,7 @@ export const ui = {
     language: { label: 'Idioma', es: 'Español', en: 'Inglés' },
     hero: {
       line1: 'Sistemas de gestión',
-      line2: ['para negocios ', 'reales', '.'],
+      line2: 'para negocios reales.',
       lede: 'Abrí cada fila del registro: adentro hay un video del sistema funcionando, capturas reales y cómo está construido.',
       card: 'Datos de contacto',
       role: 'Desarrollador full stack',
@@ -55,7 +55,7 @@ export const ui = {
     language: { label: 'Language', es: 'Spanish', en: 'English' },
     hero: {
       line1: 'Management systems',
-      line2: ['for ', 'real', ' businesses.'],
+      line2: 'for real businesses.',
       lede: 'Open any row in the register to see a video of the system at work, real screenshots and how it is built.',
       card: 'Contact details',
       role: 'Full stack developer',
