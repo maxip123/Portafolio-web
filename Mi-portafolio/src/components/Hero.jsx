@@ -19,10 +19,8 @@ export default function Hero() {
         <div className="intro-card-who">
           <img src={portrait} alt="Maximiliano Prieto" className="intro-portrait" width="96" height="120" />
           <div>
-            <p className="intro-name">Maximiliano Prieto</p>
-            <p>{t.hero.role}</p>
-            <p>{t.hero.city}</p>
             <p>{t.hero.degree}</p>
+            <p>{t.hero.study}</p>
           </div>
         </div>
         <p className="intro-available"><span aria-hidden="true" />{t.hero.available}</p>

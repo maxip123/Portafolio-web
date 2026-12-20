@@ -161,6 +161,7 @@ html { scrollbar-color: var(--rule-strong) var(--ground); }
   font-size: 15px; color: var(--ink-2);
 }
 .intro-card-who { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; }
+.intro-card-who > div { display: grid; gap: 8px; }
 .intro-card-who p { line-height: 1.45; }
 .intro-portrait { width: 96px; height: 120px; border-radius: 8px; object-fit: cover; object-position: 50% 25%; }
 .intro-name { color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1 !important; margin-bottom: 6px; }

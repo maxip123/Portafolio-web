@@ -5,8 +5,9 @@ export const ui = {
     nav: { projects: 'Proyectos', about: 'Sobre mí', stack: 'Stack', contact: 'Contacto', main: 'Principal', menu: 'Menú' },
     language: { label: 'Idioma', es: 'Español', en: 'Inglés' },
     hero: {
-      line1: 'Desarrollo sistemas de gestión a medida,',
-      line2: 'de la base\u00a0de\u00a0datos a la pantalla.',
+      line1: 'Maximiliano Prieto,',
+      line2: 'desarrollador full\u00a0stack en Tucumán.',
+      study: 'Estudiante de Ingeniería en Sistemas',
       lede: 'Abrí cada fila del registro: adentro hay un video del sistema funcionando, capturas reales y cómo está construido.',
       card: 'Datos de contacto',
       role: 'Desarrollador full stack',
@@ -54,8 +55,9 @@ export const ui = {
     nav: { projects: 'Projects', about: 'About', stack: 'Stack', contact: 'Contact', main: 'Main', menu: 'Menu' },
     language: { label: 'Language', es: 'Spanish', en: 'English' },
     hero: {
-      line1: 'I build custom management systems,',
-      line2: 'from the database to the screen.',
+      line1: 'Maximiliano Prieto,',
+      line2: 'full\u00a0stack developer in Tucumán.',
+      study: 'Systems Engineering student',
       lede: 'Open any row in the register to see a video of the system at work, real screenshots and how it is built.',
       card: 'Contact details',
       role: 'Full stack developer',
